@@ -1,28 +1,18 @@
 # APM Features
 
-APM is designed to be a comprehensive and secure secret management solution. Below are the core features supported in the current version.
+APM is designed to be a secure-first, local-first password manager with seamless cloud portability.
 
-## 1. Supported Secret Types
-APM supports a wide variety of secrets beyond just simple passwords:
+## Secure Cloud Portability
+- **Custom Retrieval Keys**: Choose your own mnemonic key for public vault retrieval.
+- **Anonymous Pulls**: Download your vault on a new machine using only your key—no OAuth or signing in required.
+- **Encrypted Credential Storage**: All cloud API credentials and tokens are stored inside your encrypted vault, making it fully portable and safe from disk-based discovery.
+- **Auto-Sync**: Background watcher ensures your cloud copy is always up to date.
 
-*   **Passwords**: Standard account/username/password entries.
-*   **TOTP**: Timed One-Time Passwords for 2FA.
-*   **Tokens**: Specialized entries for API tokens, personal access tokens, etc. (includes a 'Type' field for categorization like GitHub, PyPI).
-*   **SSH Keys**: Secure storage for private SSH keys with multi-line support.
-*   **API Keys**: Label/Service/Key entries for developer tools.
-*   **Wi-Fi Credentials**: SSID/Password/Security Type storage.
-*   **Recovery Codes**: Multi-line lists of backup codes for various services.
-*   **Secure Notes**: Encrypted multi-line text notes.
+## Robust Architecture
+- **Diverse Support**: Manage Passwords, TOTCs, SSH Keys, Wi-Fi Secrets, Secure Notes, and more.
+- **Audit Logging**: Every access is logged and encrypted within the vault.
+- **Memory Hygiene**: Automatic buffer wiping and ephemeral sessions.
+- **Platform Agnostic**: Works on Windows, macOS, and Linux with native clipboard support.
 
-## 2. Smart Retrieval & Interaction
-*   **Interactive Getting**: Running `pm get` without arguments allows you to browse entries by selecting a category.
-*   **Fuzzy Search**: Provide a query (e.g., `pm get git`) to search across all secret types instantly.
-*   **Instant Narrowing**: If a search matches exactly one entry, it is displayed immediately.
-*   **Interactive Editing**: The `pm edit` command features a guided interface to update any field of an entry while preserving others.
-
-## 3. Health & Auditing
-*   **Vault Health Scan**: The `pm scan` command performs an offline analysis of your passwords, identifying weak ones and detecting reuse across different accounts.
-*   **Encrypted Audit Log**: Every addition, deletion, or modification is logged within the vault itself. Use `pm audit` to see the full, tamper-evident history.
-
-## 4. Portability
-*   **Import/Export**: Move your data securely between devices using JSON (encrypted or plaintext), CSV, or TXT formats.
+## Zero Trust Philosophy
+Everything in APM is local-first. Cloud features are optional and designed to maintain maximum privacy through end-to-end encryption.
