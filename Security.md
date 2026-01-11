@@ -1,18 +1,22 @@
-# APM Security Model
+# APM Technical Architecture
 
-The APM security architecture is built on the principle of "Reliable Inaccessibility." Your data is only accessible when you explicitly provide the Master Password.
+APM is a Go-based application designed for minimal dependency and maximum transparency.
 
-## Key Principles
-- **End-to-End Encryption**: Data is encrypted locally before being uploaded to any cloud service.
-- **Double Authentication**: Uses Argon2id for key derivation and HMAC-SHA256 for integrity verification.
-- **Secure Sessions**: Temporary sessions (via `pm mode unlock`) reside in volatile memory or restricted system storage.
-- **Credential Portability**: Cloud tokens are tied to the vault encryption, not the host machine.
+## Component Stack
+- **CLI**: Powered by `cobra` for a standard command interface.
+- **Crypto**: Uses Go's native `crypto/aes`, `crypto/hmac`, and `golang.org/x/crypto/argon2`.
+- **Cloud**: Integrates with Google Drive API v3 for storage.
+- **Watcher**: `fsnotify` for background synchronization.
 
-## Crytographic Primitives
-- **KDF**: Argon2id (128MB, 3 iterations)
-- **Symmetric**: AES-256-GCM
-- **Mac**: HMAC-SHA256
-- **Validation**: Hash-based constant-time comparison.
+## Vault Structure (v2)
+Modern APM vaults (v2) include:
+- Core encrypted accounts and secrets.
+- Encrypted cloud-specific metadata (Encrypted File IDs and tokens).
+- Encrypted history and audit trails.
 
-## Cloud Security
-Public retrieval keys allow anyone with the key to download the vault blob. However, the blob remains perfectly secure behind your Master Password. This balance provides recovery flexibility without sacrificing privacy.
+## Development & Build
+APM is designed to be compiled into a single static binary.
+```bash
+go build -o pm.exe .
+```
+The codebase is clean, comment-free, and optimized for professional review.
