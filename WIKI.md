@@ -2,7 +2,6 @@
 
 Welcome to the official documentation for **APM - Advanced Password Manager**. APM is a secure, modern, and transparent CLI tool for professional secret management.
 
-
 ## Quick Start Overview
 
 If you are new to APM, here is the basic workflow:
